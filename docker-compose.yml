@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: connected-car-postgres
+    environment:
+      POSTGRES_DB: connected_car
+      POSTGRES_USER: connected_car_user
+      POSTGRES_PASSWORD: connected_car_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - connected_car_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  connected_car_postgres_data:
