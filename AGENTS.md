@@ -1,58 +1,48 @@
 # AGENTS.md
 
-## Project
+## Project Purpose
 
-This repository is a Java Spring Boot backend demo project called Connected Car Backend Platform.
+Connected Car Backend Platform is a Java Spring Boot backend demo project.
 
-The purpose is both:
+Goals:
 1. Build a realistic backend portfolio project.
-2. Help the owner learn and consolidate Java backend knowledge.
+2. Strengthen practical Java backend engineering skills.
 
 ## Architecture
 
 Use a modular monolith architecture.
 
-Prefer package-by-feature:
+Use package-by-feature as the primary structure (not package-by-layer):
+- `vehicle`
+- `device`
+- `telemetry`
+- `command`
+- `alert`
+- `fleet`
+- `common` (shared technical components only)
 
-- vehicle
-- device
-- telemetry
-- command
-- alert
-- common
+## Java / Spring Boot Coding Rules
 
-Do not use package-by-layer as the main structure.
-
-## Tech Stack
-
-- Java 21
-- Spring Boot 3
-- Maven
-- Spring Web
-- Spring Data JPA
-- PostgreSQL
-- Flyway
-- JUnit 5
-- Testcontainers
-- Docker
-- GitHub Actions
-
-## Coding Rules
-
-- Keep code simple and readable.
-- Use DTOs for API requests and responses.
+- Keep code simple, explicit, and readable.
+- Keep business logic in services, not controllers.
+- Use DTOs for API request/response contracts.
 - Do not expose JPA entities directly from controllers.
-- Put business logic in services, not controllers.
-- Use validation annotations for request DTOs.
-- Use Flyway for database schema changes.
-- Add tests for important business logic.
+- Use validation annotations on request DTOs.
+- Keep cross-feature shared setup in `common/config`.
+- Keep cross-feature shared error handling in `common/exception`.
+- Manage schema changes with Flyway migrations.
+
+## Testing Expectations
+
+- Add tests for important business logic and behavioral rules.
+- Prefer unit tests for service logic and focused integration tests where needed.
+- Keep tests reliable and runnable with Maven Wrapper (`./mvnw test`).
 
 ## Learning Requirement
 
-After each implementation, explain:
-
+After each implementation task, explain:
 1. What was implemented.
-2. Why it was designed this way.
+2. Why it was designed that way.
 3. Which Java / Spring Boot / SQL concepts are involved.
 4. How to test it.
 5. What can be improved later.
@@ -60,8 +50,7 @@ After each implementation, explain:
 ## Done Definition
 
 A task is complete only when:
-
 - The project builds.
 - Relevant tests pass.
-- The code follows the modular structure.
-- The README or documentation is updated when needed.
+- The modular package-by-feature structure is respected.
+- Documentation (README and related docs) is updated when needed.
