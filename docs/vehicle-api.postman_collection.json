@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "Connected Car Backend Platform - Vehicle API",
+    "description": "Vehicle module v1 API collection. Includes create/list/get requests and basic negative cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "vehicleId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Vehicle",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vin\": \"WP0ZZZA99ZS392124\",\n  \"plateNumber\": \"AB1234\",\n  \"manufacturer\": \"Porsche\",\n  \"model\": \"911\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vehicles"
+          ]
+        },
+        "description": "Create a vehicle. VIN must be exactly 17 chars and unique."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "if (json && json.id) {",
+              "  pm.collectionVariables.set('vehicleId', json.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Vehicles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vehicles"
+          ]
+        },
+        "description": "Get all vehicles."
+      }
+    },
+    {
+      "name": "Get Vehicle By Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vehicles",
+            "{{vehicleId}}"
+          ]
+        },
+        "description": "Get one vehicle by UUID. vehicleId is auto-filled after Create Vehicle request succeeds."
+      }
+    },
+    {
+      "name": "Create Vehicle - Validation Error Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vin\": \"short\",\n  \"plateNumber\": \"\",\n  \"manufacturer\": \"Porsche\",\n  \"model\": \"911\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vehicles"
+          ]
+        },
+        "description": "Expected 400 with ApiErrorResponse body."
+      }
+    },
+    {
+      "name": "Create Vehicle - Duplicate VIN Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vin\": \"WP0ZZZA99ZS392124\",\n  \"plateNumber\": \"XY9999\",\n  \"manufacturer\": \"Porsche\",\n  \"model\": \"Macan\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/vehicles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vehicles"
+          ]
+        },
+        "description": "Run after successful create to get expected 409 conflict."
+      }
+    }
+  ]
+}

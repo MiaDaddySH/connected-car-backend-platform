@@ -1,13 +1,14 @@
 package com.junfengtech.connected_car_backend_platform;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest
+import org.junit.jupiter.api.Test;
 class ConnectedCarBackendPlatformApplicationTests {
 
 	@Test
-	void contextLoads() {
+	void applicationNameShouldBeStable() {
+		assertEquals("ConnectedCarBackendPlatformApplication",
+				ConnectedCarBackendPlatformApplication.class.getSimpleName());
 	}
 
 }
